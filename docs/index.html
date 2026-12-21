@@ -581,35 +581,37 @@
         const cloudBR = '<g transform="translate(8,8) scale(0.58)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g>';
         const cloudTL = '<g transform="scale(0.58)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g>';
         const rainBR = '<g transform="translate(8,8) scale(0.58)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m12 13-4 10"/><path d="m8 13-4 10"/><path d="m16 13-4 10"/></g>';
-        const snowmanBR = '<circle cx="16" cy="13" r="2.6"/><circle cx="16" cy="19.5" r="3.2"/>';
-        const snowmanTL = '<circle cx="7" cy="7" r="2.6"/><circle cx="7" cy="13.5" r="3.2"/>';
+        // Snowflake: 6 arms (each arm = stem + V-shaped branch), rotated around center
+        const flakeArm = '<path d="M12 12V2"/><path d="M9 4.5l3 3 3-3"/>';
+        const snowflake = [0,60,120,180,240,300].map(a => '<g transform="rotate('+a+' 12 12)">'+flakeArm+'</g>').join('');
+        const snowTL = '<g transform="scale(0.5)">'+snowflake+'</g>';
+        const snowBR = '<g transform="translate(12,12) scale(0.5)">'+snowflake+'</g>';
         const rainTL = '<g transform="scale(0.58)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m12 13-4 10"/><path d="m8 13-4 10"/><path d="m16 13-4 10"/></g>';
         const thunderBR = '<path d="M18 2 L10 11 L14 11 L6 23"/>';
-        const snowman = '<circle cx="12" cy="7" r="3"/><circle cx="12" cy="15" r="4"/>';
         const ICONS = {
             sunny: '<svg '+S+'>'+sunPath+'</svg>',
             sunnyCloud: '<svg '+S+'>'+sunTL+cloudBR+'</svg>',
             sunnyRain: '<svg '+S+'>'+sunTL+rainBR+'</svg>',
-            sunnySnow: '<svg '+S+'>'+sunTL+snowmanBR+'</svg>',
+            sunnySnow: '<svg '+S+'>'+sunTL+snowBR+'</svg>',
             cloudy: '<svg '+S+'><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
             cloudySun: '<svg '+S+'>'+cloudTL+sunBR+'</svg>',
             cloudyRain: '<svg '+S+'>'+cloudTL+rainBR+'</svg>',
-            cloudySnow: '<svg '+S+'>'+cloudTL+snowmanBR+'</svg>',
+            cloudySnow: '<svg '+S+'>'+cloudTL+snowBR+'</svg>',
             fog: '<svg '+S+'><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><line x1="4" y1="14" x2="20" y2="14"/><line x1="6" y1="17" x2="18" y2="17"/><line x1="8" y1="11" x2="16" y2="11"/></svg>',
             rain: '<svg '+S+'><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m12 13-4 10"/><path d="m8 13-4 10"/><path d="m16 13-4 10"/></svg>',
             rainSun: '<svg '+S+'>'+rainTL+sunBR+'</svg>',
             rainShower: '<svg '+S+'><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="m12 13-4 10"/><path d="m8 13-4 10"/><path d="m16 13-4 10"/></svg>',
-            rainSnow: '<svg '+S+'>'+rainTL+snowmanBR+'</svg>',
+            rainSnow: '<svg '+S+'>'+rainTL+snowBR+'</svg>',
             rainStorm: '<svg '+S+'>'+rainTL+thunderBR+'</svg>',
             rainClear: '<svg '+S+'>'+rainTL+sunBR+'</svg>',
             rainCloud: '<svg '+S+'>'+rainTL+cloudBR+'</svg>',
-            snow: '<svg '+S+'>'+snowman+'</svg>',
-            snowSun: '<svg '+S+'>'+snowmanTL+sunBR+'</svg>',
-            snowShower: '<svg '+S+'>'+snowmanTL+cloudBR+'</svg>',
-            snowRain: '<svg '+S+'>'+snowmanTL+rainBR+'</svg>',
-            snowStorm: '<svg '+S+'>'+snowmanTL+thunderBR+'</svg>',
-            snowClear: '<svg '+S+'>'+snowmanTL+sunBR+'</svg>',
-            snowCloud: '<svg '+S+'>'+snowmanTL+cloudBR+'</svg>',
+            snow: '<svg '+S+'>'+snowflake+'</svg>',
+            snowSun: '<svg '+S+'>'+snowTL+sunBR+'</svg>',
+            snowShower: '<svg '+S+'>'+snowTL+cloudBR+'</svg>',
+            snowRain: '<svg '+S+'>'+snowTL+rainBR+'</svg>',
+            snowStorm: '<svg '+S+'>'+snowTL+thunderBR+'</svg>',
+            snowClear: '<svg '+S+'>'+snowTL+sunBR+'</svg>',
+            snowCloud: '<svg '+S+'>'+snowTL+cloudBR+'</svg>',
             thunder: '<svg '+S+'><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M17 1 L8 11 L13 11 L4 23" stroke-width="2.5"/></svg>'
         };
 
