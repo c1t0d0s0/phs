@@ -2,52 +2,32 @@
   "station_code": "44132",
   "source": {
     "latest_time_url": "https://www.jma.go.jp/bosai/amedas/data/latest_time.txt",
-    "map_url": "https://www.jma.go.jp/bosai/amedas/data/map/20261224160000.json",
-    "fetched_at": "2026-12-24T16:14:16.407438+09:00"
+    "map_url": "https://www.jma.go.jp/bosai/amedas/data/map/20261225002000.json",
+    "fetched_at": "2026-12-25T00:35:07.065753+09:00"
   },
   "data": {
     "pressure": [
-      1015.7,
+      1018.8,
       0
     ],
     "normalPressure": [
-      1018.6,
+      1021.8,
       0
     ],
     "temp": [
-      13.7,
+      8.7,
       0
     ],
     "humidity": [
-      52,
-      0
-    ],
-    "snow": [
-      0,
-      0
-    ],
-    "snow1h": [
-      0,
-      0
-    ],
-    "snow6h": [
-      0,
-      0
-    ],
-    "snow12h": [
-      0,
-      0
-    ],
-    "snow24h": [
-      0,
+      58,
       0
     ],
     "sun10m": [
-      4,
+      0,
       0
     ],
     "sun1h": [
-      0.9,
+      0.0,
       0
     ],
     "precipitation10m": [
@@ -63,15 +43,15 @@
       0
     ],
     "precipitation24h": [
-      23.5,
+      20.0,
       0
     ],
     "windDirection": [
-      13,
+      16,
       0
     ],
     "wind": [
-      3.5,
+      2.0,
       0
     ]
   }
